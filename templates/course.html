@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{course.title}}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">{{course.title}}</div>
+
+<div class="container">
+
+    <h1>{{course.title}}</h1>
+
+    {% for week in course.weeks %}
+    <div class="card">
+        <h2>Week {{week.week}}: {{week.title}}</h2>
+
+        <ul>
+            {% for video in week.videos %}
+            <li>
+                {{video.title}}
+
+                {% if progress.get(video.id) %}
+                    ✅ Completed
+                {% endif %}
+
+                <br>
+
+                <!-- FIX: kirim course_id -->
+                <a href="/video/{{video.id}}?course_id={{course.id}}" class="btn">
+                    Watch Video
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

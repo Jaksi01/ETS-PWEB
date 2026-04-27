@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        🎓 Education <span>First</span>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- HERO / BANNER -->
+    <div class="hero">
+
+        <div class="hero-text">
+            <h1>Upgrade Your Skills 🚀</h1>
+
+            <p class="description">
+                Belajar menjadi <b>AI Engineer</b>, <b>Data Analyst</b>, dan
+                <b>Data Scientist</b> dengan video terstruktur dari basic hingga advanced secara gratis dari <b>Education First</b>.
+            </p>
+
+            
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600" alt="student">
+        </div>
+
+    </div>
+
+    <!-- COURSE SECTION -->
+    <h2 id="courses" class="section-title">Learning Path</h2>
+
+    <div class="grid">
+        {% for course in courses %}
+        <div class="card">
+
+            <!-- OPTIONAL: gambar course kalau ada -->
+            {% if course.image %}
+            <img src="{{course.image}}" class="course-img">
+            {% endif %}
+
+            <h3>{{course.title}}</h3>
+
+            <p>Start your journey to become {{course.title}}</p>
+
+            <!-- Progress -->
+            <div class="progress">
+                <div class="progress-bar" style="width: {{ progress.get(course.id, 0) }}%"></div>
+            </div>
+
+            <p><b>{{ progress.get(course.id, 0) }}%</b> completed</p>
+
+            {% if progress.get(course.id, 0) == 0 %}
+                <p class="status">🚀 Not started</p>
+            {% elif progress.get(course.id, 0) < 100 %}
+                <p class="status">📚 In progress</p>
+            {% else %}
+                <p class="status">✅ Completed</p>
+            {% endif %}
+
+            <a href="/course/{{course.id}}" class="btn">
+                Continue →
+            </a>
+
+        </div>
+        {% endfor %}
+    </div>
+    <!-- FOOTER -->
+    <div class="footer">
+         <h3>Contact Support</h3>
+            <p>Email: support@educationfirst.com</p>
+            <p>WhatsApp: +62 812-3456-7890</p>
+            <p>© 2026 Education First</p>
+</div>
+</div>
+</div>
+</body>
+</html>

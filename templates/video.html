@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ video.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">Video Learning</div>
+
+<div class="container">
+
+    <h1>{{ video.title }}</h1>
+
+    <!-- Video -->
+    <div class="video-container">
+        <iframe width="800" height="450"
+            src="{{ video.url }}"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- Status -->
+    {% if progress.get(video.id) %}
+        <p>✅ You already completed this video</p>
+    {% endif %}
+
+    <!-- Button -->
+    <div style="margin-top: 20px;">
+        <a href="/complete/{{ video.id }}" class="btn">
+            Mark as Completed
+        </a>
+    </div>
+
+    <!-- Back FIX -->
+    <div style="margin-top: 20px;">
+        <a href="/course/{{course_id}}" class="back">
+            ← Back to Course
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
